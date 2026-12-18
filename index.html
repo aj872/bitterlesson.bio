@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bitterlesson.bio</title>
+<meta name="description" content="An open scoreboard for general models in biology. How far is the best general model from the best specialist, field by field?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/app.js" defer></script>
+<script src="assets/cell.js" defer></script>
+<script src="assets/thesis-chart.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="wrap nav">
+    <a href="#top" class="brand">bitterlesson<span>.bio</span></a>
+    <div class="nav-links">
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="https://github.com/aj872/bitterlesson.bio">GitHub</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <section id="top" class="wrap hero">
+    <h1>The bitter lesson is coming for biology.</h1>
+  </section>
+
+  <div class="stage">
+    <canvas id="cell" tabindex="0" role="img" aria-label="An interactive cell. A nucleus at the bottom sends out coloured RNA strands; dragging it changes which genes are expressed and how many. Proteins float on both sides of the membrane, and a pump and a channel move ions across it. Proteins can be dragged. Arrow keys move the nucleus."></canvas>
+    <span class="stage-hint" aria-hidden="true">perturb me!</span>
+  </div>
+
+  <section class="wrap thesis">
+    <p class="thesis-line">Evaluating general language models against specialist models across the central dogma.</p>
+  </section>
+
+  <!-- Thesis block (slot 06). -->
+  <section class="wrap thesis-block" id="thesis">
+    <div class="thesis-copy">
+    <p>In 2019 Richard Sutton <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">argued</a> that general methods that scale with compute beat hand-built knowledge in the end. Over the past decade, that has not held for machine learning in biology. The field has many specialized models built for narrow problems, each with an intentionally designed architecture and a curated training data mixture, hand crafted by experts with deep domain intuition.</p>
+    <p>Today, these modern specialized models are largely state of the art, but general language models are <a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/">catching up</a>. On some tasks across protein, RNA and DNA domains, language models with no tools, working zero-shot, now score close to the specialist models built for those tasks.</p>
+    <p>This is a fascinating capability to watch. As general models approach specialists, LLMs will, for better or worse, come to understand biology better than any human or interpretable ML model, in an embedding space no one can yet fully interpret. That could unlock enormous gains in discovery, but it also poses serious risk as models grow more capable.</p>
+    <p>bitterlesson.bio tracks how close general large language models have come to the best specialist models on each task across the central dogma. We believe this is one of the most important capabilities of language models to measure, both for scientific progress and for safety, which is why the project is committed to being open source.</p>
+    </div>
+    <div class="thesis-side">
+    <figure class="thesis-fig" id="thesis-fig"></figure>
+    <aside class="contrib">
+      <h3>Call for contributions</h3>
+      <p>Measuring what general models can really do in biology takes new benchmarks, built from data published after their training cutoffs so it cannot be memorized. New assays, held-out datasets, specialist baselines and collaborators are all welcome.</p>
+      <div class="contrib-actions">
+        <a class="contrib-btn" href="https://discord.gg/x4zXSEqwTn">Join the Discord!</a>
+        <a class="contrib-btn contrib-btn-alt" href="https://github.com/aj872/bitterlesson.bio">GitHub</a>
+      </div>
+    </aside>
+    </div>
+  </section>
+
+  <section id="benchmarks" class="wrap block">
+    <div class="tabs" role="tablist" aria-label="Field" id="field-tabs"></div>
+    <div id="field-panel" role="tabpanel" class="field-panel">
+      <h2 class="bm-heading">Benchmarks</h2>
+      <p class="field-blurb" id="field-blurb"></p>
+      <div id="field-body"></div>
+      <aside class="call" id="field-call"></aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer">
+    <div>bitterlesson.bio, an open scoreboard for general models in biology</div>
+    <div class="footer-links"><a href="https://github.com/aj872/bitterlesson.bio">Submit a model</a><a href="#benchmarks">Propose a benchmark</a><a href="https://github.com/aj872/bitterlesson.bio">GitHub</a></div>
+  </div>
+</footer>
+</body>
+</html>

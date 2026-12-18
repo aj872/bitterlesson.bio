@@ -1,0 +1,1825 @@
+{
+  "meta": {
+    "updated": "2026-11-25",
+    "note": "All scores in this file are placeholders copied from the design mock. Replace them with measured results before launch."
+  },
+  "models": {
+    "gpt-4": {
+      "name": "GPT-4",
+      "type": "general",
+      "released": "2023-03",
+      "lab": "openai"
+    },
+    "claude-3-opus": {
+      "name": "Claude 3 Opus",
+      "type": "general",
+      "released": "2024-03",
+      "lab": "anthropic"
+    },
+    "o1": {
+      "name": "o1",
+      "type": "general",
+      "released": "2024-12",
+      "lab": "openai"
+    },
+    "gemini-2-5-pro": {
+      "name": "Gemini 2.5 Pro",
+      "type": "general",
+      "released": "2025-04",
+      "lab": "google"
+    },
+    "claude-opus-4-5": {
+      "name": "Claude Opus 4.5",
+      "type": "general",
+      "released": "2025-11",
+      "lab": "anthropic"
+    },
+    "gemini-4-carbon": {
+      "name": "Gemini 4 Carbon",
+      "type": "general",
+      "released": "2026-04",
+      "lab": "google"
+    },
+    "gpt-6-astra": {
+      "name": "GPT-6 Astra",
+      "type": "general",
+      "released": "2026-06",
+      "lab": "openai"
+    },
+    "grok-4-7": {
+      "name": "Grok 4.7",
+      "type": "general",
+      "released": "2026-08",
+      "lab": "xai"
+    },
+    "claude-opus-5-5": {
+      "name": "Claude Opus 5.5",
+      "type": "general",
+      "released": "2026-10",
+      "lab": "anthropic"
+    },
+    "claude-fable-5-2": {
+      "name": "Claude Fable 5.2",
+      "type": "general",
+      "released": "2026-11",
+      "lab": "anthropic"
+    },
+    "gpt-6-1-sol": {
+      "name": "GPT-6.1 Sol",
+      "type": "general",
+      "lab": "openai"
+    },
+    "gemini-4-argon": {
+      "name": "Gemini 4 Argon",
+      "type": "general",
+      "lab": "google"
+    },
+    "claude-sonnet-5-5": {
+      "name": "Claude Sonnet 5.5",
+      "type": "general",
+      "lab": "anthropic"
+    },
+    "deepseek-v4-1": {
+      "name": "DeepSeek V4.1",
+      "type": "general",
+      "lab": "deepseek"
+    },
+    "kimi-k3": {
+      "name": "Kimi K3",
+      "type": "general",
+      "lab": "moonshot"
+    },
+    "glm-5-3": {
+      "name": "GLM 5.3",
+      "type": "general",
+      "lab": "zai"
+    },
+    "vespag": {
+      "name": "VespaG",
+      "type": "specialist"
+    },
+    "poet": {
+      "name": "PoET",
+      "type": "specialist"
+    },
+    "saprot": {
+      "name": "SaProt",
+      "type": "specialist"
+    },
+    "tranceptevel": {
+      "name": "TranceptEVE-L",
+      "type": "specialist"
+    },
+    "esm2-650m": {
+      "name": "ESM-2 650M",
+      "type": "specialist"
+    },
+    "alphafold-3": {
+      "name": "AlphaFold 3",
+      "type": "specialist"
+    },
+    "evo-2": {
+      "name": "Evo 2",
+      "type": "specialist"
+    },
+    "spliceai": {
+      "name": "SpliceAI",
+      "type": "specialist"
+    },
+    "scgpt": {
+      "name": "scGPT",
+      "type": "specialist"
+    },
+    "geneformer": {
+      "name": "Geneformer",
+      "type": "specialist"
+    },
+    "cellpose": {
+      "name": "Cellpose",
+      "type": "specialist"
+    },
+    "alphamissense": {
+      "name": "AlphaMissense",
+      "type": "specialist"
+    },
+    "esmfold": {
+      "name": "ESMFold",
+      "type": "specialist"
+    },
+    "colabfold": {
+      "name": "ColabFold",
+      "type": "specialist"
+    },
+    "vienna-rnafold": {
+      "name": "ViennaRNA",
+      "type": "specialist"
+    },
+    "spot-rna": {
+      "name": "SPOT-RNA",
+      "type": "specialist"
+    },
+    "ufold": {
+      "name": "UFold",
+      "type": "specialist"
+    },
+    "trrosettarna": {
+      "name": "trRosettaRNA",
+      "type": "specialist"
+    },
+    "rhofold": {
+      "name": "RhoFold+",
+      "type": "specialist"
+    },
+    "enformer": {
+      "name": "Enformer",
+      "type": "specialist"
+    },
+    "borzoi": {
+      "name": "Borzoi",
+      "type": "specialist"
+    },
+    "gpn-msa": {
+      "name": "GPN-MSA",
+      "type": "specialist"
+    },
+    "cadd": {
+      "name": "CADD",
+      "type": "specialist"
+    },
+    "nucleotide-transformer": {
+      "name": "Nucleotide Transformer",
+      "type": "specialist"
+    },
+    "dnabert-2": {
+      "name": "DNABERT-2",
+      "type": "specialist"
+    },
+    "hyenadna": {
+      "name": "HyenaDNA",
+      "type": "specialist"
+    },
+    "linear-baseline": {
+      "name": "Linear baseline",
+      "type": "specialist"
+    },
+    "maxentscan": {
+      "name": "MaxEntScan",
+      "type": "specialist"
+    },
+    "pangolin": {
+      "name": "Pangolin",
+      "type": "specialist"
+    },
+    "alphagenome": {
+      "name": "AlphaGenome",
+      "type": "specialist"
+    },
+    "evo-1": {
+      "name": "Evo 1",
+      "type": "specialist"
+    },
+    "rfdiffusion": {
+      "name": "RFdiffusion",
+      "type": "specialist"
+    },
+    "bindcraft": {
+      "name": "BindCraft",
+      "type": "specialist"
+    }
+  },
+  "benchmarks": {
+    "fields": [
+      {
+        "id": "protein",
+        "label": "Protein",
+        "blurb": "One tab per protein task, from reading a mutation to designing a binder. Each table ranks general models against the specialists built for the task.",
+        "call": {
+          "title": "Call for new benchmarks",
+          "text": "Protein benchmarks age fast, and a saturated benchmark measures nothing. Newly published deep mutational scans, structures released after the current cutoffs and binder design rounds with wet-lab readouts are all wanted. If you run one, open an issue."
+        },
+        "evals": [
+          {
+            "id": "mutation",
+            "label": "Mutation effect",
+            "title": "Mutation effect",
+            "blurb": "Predict how a change to a protein's sequence changes how well it works.",
+            "benchmarks": [
+              {
+                "name": "ProteinGym",
+                "year": 2023,
+                "status": "current",
+                "metric": "Average Spearman \u03c1",
+                "unit": "Spearman \u03c1",
+                "beat": [
+                  "vespag",
+                  "poet"
+                ],
+                "rows": [
+                  {
+                    "model": "vespag",
+                    "score": "0.480"
+                  },
+                  {
+                    "model": "poet",
+                    "score": "0.479"
+                  },
+                  {
+                    "model": "claude-fable-5-2",
+                    "score": "0.468"
+                  },
+                  {
+                    "model": "claude-opus-5-5",
+                    "score": "0.459"
+                  },
+                  {
+                    "model": "saprot",
+                    "score": "0.457"
+                  },
+                  {
+                    "model": "gemini-4-carbon",
+                    "score": "0.455"
+                  },
+                  {
+                    "model": "tranceptevel",
+                    "score": "0.454"
+                  },
+                  {
+                    "model": "gpt-6-1-sol",
+                    "score": "0.441"
+                  },
+                  {
+                    "model": "grok-4-7",
+                    "score": "0.428"
+                  },
+                  {
+                    "model": "gemini-4-argon",
+                    "score": "0.421"
+                  },
+                  {
+                    "model": "esm2-650m",
+                    "score": "0.414"
+                  },
+                  {
+                    "model": "gpt-6-astra",
+                    "score": "0.409"
+                  },
+                  {
+                    "model": "claude-sonnet-5-5",
+                    "score": "0.402"
+                  },
+                  {
+                    "model": "deepseek-v4-1",
+                    "score": "0.351"
+                  },
+                  {
+                    "model": "kimi-k3",
+                    "score": "0.338"
+                  },
+                  {
+                    "model": "glm-5-3",
+                    "score": "0.322"
+                  }
+                ]
+              },
+              {
+                "name": "FLIP",
+                "year": 2021,
+                "status": "classic",
+                "metric": "Spearman \u03c1",
+                "unit": "Spearman \u03c1",
+                "beat": [
+                  "esm2-650m",
+                  "saprot"
+                ],
+                "rows": [
+                  {
+                    "model": "esm2-650m",
+                    "score": "0.61"
+                  },
+                  {
+                    "model": "saprot",
+                    "score": "0.60"
+                  },
+                  {
+                    "model": "poet",
+                    "score": "0.58"
+                  },
+                  {
+                    "model": "claude-fable-5-2",
+                    "score": "0.52"
+                  },
+                  {
+                    "model": "claude-opus-5-5",
+                    "score": "0.49"
+                  },
+                  {
+                    "model": "gemini-4-carbon",
+                    "score": "0.47"
+                  },
+                  {
+                    "model": "gpt-6-1-sol",
+                    "score": "0.45"
+                  }
+                ]
+              },
+              {
+                "name": "TAPE",
+                "year": 2019,
+                "status": "classic",
+                "metric": "Average accuracy",
+                "unit": "Avg. accuracy",
+                "beat": [
+                  "esm2-650m",
+                  "saprot"
+                ],
+                "rows": [
+                  {
+                    "model": "esm2-650m",
+                    "score": "0.71"
+                  },
+                  {
+                    "model": "saprot",
+                    "score": "0.69"
+                  },
+                  {
+                    "model": "poet",
+                    "score": "0.66"
+                  },
+                  {
+                    "model": "claude-opus-5-5",
+                    "score": "0.58"
+                  },
+                  {
+                    "model": "claude-fable-5-2",
+                    "score": "0.57"
+                  },
+                  {
+                    "model": "gemini-4-carbon",
+                    "score": "0.54"
+                  },
+                  {
+                    "model": "gpt-6-1-sol",
+                    "score": "0.50"
+                  }
+                ]
+              }
+            ],
+            "chart": {
+              "title": "Protein mutation effect",
+              "metric": "Average Spearman \u03c1",
+              "y": {
+                "min": 0,
+                "max": 0.5,
+                "step": 0.1
+              },
+              "thresholds": [
+                {
+                  "value": 0.48,
+                  "label": "Matches the best specialist",
+                  "specialist": true
+                }
+              ],
+              "points": [
+                {
+                  "model": "gpt-4",
+                  "score": 0.13
+                },
+                {
+                  "model": "claude-3-opus",
+                  "score": 0.195
+                },
+                {
+                  "model": "o1",
+                  "score": 0.269
+                },
+                {
+                  "model": "gemini-2-5-pro",
+                  "score": 0.307
+                },
+                {
+                  "model": "claude-opus-4-5",
+                  "score": 0.374
+                },
+                {
+                  "model": "gemini-4-carbon",
+                  "score": 0.409
+                },
+                {
+                  "model": "gpt-6-astra",
+                  "score": 0.42
+                },
+                {
+                  "model": "grok-4-7",
+                  "score": 0.441
+                },
+                {
+                  "model": "claude-opus-5-5",
+                  "score": 0.447
+                },
+                {
+                  "model": "claude-fable-5-2",
+                  "score": 0.468
+                }
+              ]
+            }
+          },
+          {
+            "id": "structure",
+            "label": "Structure",
+            "title": "Structure",
+            "blurb": "Predict the 3D shape of a protein from its sequence.",
+            "benchmarks": [
+              {
+                "name": "CASP17 protein monomers",
+                "year": 2026,
+                "status": "new",
+                "metric": "GDT_TS",
+                "unit": "GDT_TS",
+                "beat": [
+                  "alphafold-3"
+                ],
+                "rows": [
+                  {
+                    "model": "alphafold-3",
+                    "score": "88.1"
+                  },
+                  {
+                    "model": "colabfold",
+                    "score": "84.3"
+                  },
+                  {
+                    "model": "esmfold",
+                    "score": "71.5"
+                  },
+                  {
+                    "model": "claude-fable-5-2",
+                    "score": "38.4"
+                  },
+                  {
+                    "model": "gemini-4-carbon",
+                    "score": "36.2"
+                  },
+                  {
+                    "model": "claude-opus-5-5",
+                    "score": "35.0"
+                  },
+                  {
+                    "model": "gpt-6-1-sol",
+                    "score": "31.7"
+                  },
+                  {
+                    "model": "grok-4-7",
+                    "score": "27.9"
+                  }
+                ]
+              },
+              {
+                "name": "CAMEO",
+                "year": 2012,
+                "status": "classic",
+                "metric": "lDDT",
+                "unit": "lDDT",
+                "beat": [
+                  "alphafold-3"
+                ],
+                "rows": [
+                  {
+                    "model": "alphafold-3",
+                    "score": "0.86"
+                  },
+                  {
+                    "model": "colabfold",
+                    "score": "0.82"
+                  },
+                  {
+                    "model": "esmfold",
+                    "score": "0.74"
+                  },
+                  {
+                    "model": "gemini-4-carbon",
+                    "score": "0.31"
+                  },
+                  {
+                    "model": "claude-fable-5-2",
+                    "score": "0.30"
+                  },
+                  {
+                    "model": "gpt-6-1-sol",
+                    "score": "0.26"
+                  },
+                  {
+                    "model": "grok-4-7",
+                    "score": "0.22"
+                  }
+                ]
+              }
+            ],
+            "chart": {
+              "title": "Protein structure",
+              "metric": "GDT_TS",
+              "y": {
+                "min": 0,
+                "max": 100,
+                "step": 20
+              },
+              "thresholds": [
+                {
+                  "value": 88.1,
+                  "label": "Matches the best specialist",
+                  "specialist": true
+                }
+              ],
+              "points": [
+                {
+                  "model": "gpt-4",
+                  "score": 10.475
+                },
+                {
+                  "model": "claude-3-opus",
+                  "score": 15.913
+                },
+                {
+                  "model": "o1",
+                  "score": 21.776
+                },
+                {
+                  "model": "gemini-2-5-pro",
+                  "score": 26.354
+                },
+                {
+                  "model": "claude-opus-4-5",
+                  "score": 29.923
+                },
+                {
+                  "model": "gemini-4-carbon",
+                  "score": 33.231
+                },
+                {
+                  "model": "gpt-6-astra",
+                  "score": 35.651
+                },
+                {
+                  "model": "grok-4-7",
+                  "score": 37.147
+                },
+                {
+                  "model": "claude-opus-5-5",
+                  "score": 37.859
+                },
+                {
+                  "model": "claude-fable-5-2",
+                  "score": 38.4
+                }
+              ]
+            }
+          },
+          {
+            "id": "design",
+            "label": "Design",
+            "title": "Design",
+            "blurb": "Design a new protein that binds a target, then test it in the lab.",
+            "benchmarks": [
+              {
+                "name": "Open binder design rounds",
+                "year": 2024,
+                "status": "proposed",
+                "metric": "Lab hit rate",
+                "unit": "Hit rate",
+                "beat": [
+                  "rfdiffusion",
+                  "bindcraft"
+                ],
+                "rows": [
+                  {
+                    "model": "rfdiffusion",
+                    "score": "0.18"
+                  },
+                  {
+                    "model": "bindcraft",
+                    "score": "0.12"
+                  },
+                  {
+                    "model": "claude-fable-5-2",
+                    "score": "0.02"
+                  },
+                  {
+                    "model": "gemini-4-carbon",
+                    "score": "0.01"
+                  },
+                  {
+                    "model": "gpt-6-1-sol",
+                    "score": "0.01"
+                  },
+                  {
+                    "model": "claude-opus-5-5",
+                    "score": "0.01"
+                  }
+                ]
+              }
+            ],
+            "chart": {
+              "title": "Protein design",
+              "metric": "Lab hit rate",
+              "y": {
+                "min": 0,
+                "max": 0.2,
+                "step": 0.1
+              },
+              "thresholds": [
+                {
+                  "value": 0.18,
+                  "label": "Matches the best specialist",
+                  "specialist": true
+                }
+              ],
+              "points": [
+                {
+                  "model": "gpt-4",
+                  "score": 0.006
+                },
+                {
+                  "model": "claude-3-opus",
+                  "score": 0.008
+                },
+                {
+                  "model": "o1",
+                  "score": 0.012
+                },
+                {
+                  "model": "gemini-2-5-pro",
+                  "score": 0.013
+                },
+                {
+                  "model": "claude-opus-4-5",
+                  "score": 0.016
+                },
+                {
+                  "model": "gemini-4-carbon",
+                  "score": 0.017
+                },
+                {
+                  "model": "gpt-6-astra",
+                  "score": 0.018
+                },
+                {
+                  "model": "grok-4-7",
+                  "score": 0.019
+                },
+                {
+                  "model": "claude-opus-5-5",
+                  "score": 0.019
+                },
+                {
+                  "model": "claude-fable-5-2",
+                  "score": 0.02
+                }
+              ]
+            }
+          }
+        ],
+        "chart": {
+          "title": "Protein mutation effect",
+          "metric": "Average Spearman \u03c1",
+          "y": {
+            "min": 0,
+            "max": 0.6,
+            "step": 0.1
+          },
+          "thresholds": [
+            {
+              "value": 0.1,
+              "label": "Ranks variants above chance"
+            },
+            {
+              "value": 0.35,
+              "label": "Beats most sequence-only models"
+            },
+            {
+              "value": 0.414,
+              "label": "Passes ESM-2"
+            },
+            {
+              "value": 0.48,
+              "label": "Matches the best specialist",
+              "specialist": true
+            }
+          ],
+          "points": [
+            {
+              "model": "gpt-4",
+              "score": 0.12
+            },
+            {
+              "model": "claude-3-opus",
+              "score": 0.19
+            },
+            {
+              "model": "o1",
+              "score": 0.26
+            },
+            {
+              "model": "gemini-2-5-pro",
+              "score": 0.31
+            },
+            {
+              "model": "claude-opus-4-5",
+              "score": 0.37
+            },
+            {
+              "model": "gemini-4-carbon",
+              "score": 0.41
+            },
+            {
+              "model": "gpt-6-astra",
+              "score": 0.43
+            },
+            {
+              "model": "grok-4-7",
+              "score": 0.44
+            },
+            {
+              "model": "claude-opus-5-5",
+              "score": 0.459
+            },
+            {
+              "model": "claude-fable-5-2",
+              "score": 0.468
+            }
+          ]
+        }
+      },
+      {
+        "id": "rna",
+        "label": "RNA",
+        "layout": "tabs",
+        "blurb": "One tab per RNA task. RNA is the thinnest field of the three, and the gaps below are part of the point.",
+        "evals": [
+          {
+            "id": "secondary",
+            "label": "Secondary structure",
+            "title": "Secondary structure",
+            "blurb": "Predict which bases pair, on families held out from training.",
+            "benchmarks": [
+              {
+                "name": "bpRNA-1m, ArchiveII",
+                "year": 2018,
+                "status": "classic",
+                "metric": "F1 on base pairs",
+                "unit": "F1",
+                "beat": [
+                  "ufold"
+                ],
+                "rows": [
+                  {
+                    "model": "ufold",
+                    "score": "0.64"
+                  },
+                  {
+                    "model": "spot-rna",
+                    "score": "0.60"
+                  },
+                  {
+                    "model": "vienna-rnafold",
+                    "score": "0.55"
+                  },
+                  {
+                    "model": "claude-fable-5-2",
+                    "score": "0.41"
+                  },
+                  {
+                    "model": "gemini-4-carbon",
+                    "score": "0.38"
+                  },
+                  {
+                    "model": "gpt-6-1-sol",
+                    "score": "0.34"
+                  }
+                ]
+              }
+            ],
+            "chart": {
+              "title": "RNA secondary structure",
+              "metric": "F1 on base pairs",
+              "y": {
+                "min": 0,
+                "max": 0.7,
+                "step": 0.1
+              },
+              "thresholds": [
+                {
+                  "value": 0.64,
+                  "label": "Matches the best specialist",
+                  "specialist": true
+                }
+              ],
+              "points": [
+                {
+                  "model": "gpt-4",
+                  "score": 0.116
+                },
+                {
+                  "model": "claude-3-opus",
+                  "score": 0.156
+                },
+                {
+                  "model": "o1",
+                  "score": 0.2
+                },
+                {
+                  "model": "gemini-2-5-pro",
+                  "score": 0.235
+                },
+                {
+                  "model": "claude-opus-4-5",
+                  "score": 0.276
+                },
+                {
+                  "model": "gemini-4-carbon",
+                  "score": 0.32
+                },
+                {
+                  "model": "gpt-6-astra",
+                  "score": 0.372
+                },
+                {
+                  "model": "grok-4-7",
+                  "score": 0.324
+                },
+                {
+                  "model": "claude-opus-5-5",
+                  "score": 0.385
+                },
+                {
+                  "model": "claude-fable-5-2",
+                  "score": 0.41
+                }
+              ]
+            }
+          },
+          {
+            "id": "tertiary",
+            "label": "3D structure",
+            "title": "3D structure",
+            "blurb": "Predict tertiary structure for the RNA targets in CASP and RNA-Puzzles. Lower is better.",
+            "benchmarks": [
+              {
+                "name": "CASP17 RNA targets, RNA-Puzzles",
+                "year": 2026,
+                "status": "new",
+                "metric": "RMSD, lower is better",
+                "unit": "RMSD (\u00c5)",
+                "beat": [
+                  "alphafold-3",
+                  "trrosettarna"
+                ],
+                "rows": [
+                  {
+                    "model": "alphafold-3",
+                    "score": "9.8"
+                  },
+                  {
+                    "model": "rhofold",
+                    "score": "10.6"
+                  },
+                  {
+                    "model": "trrosettarna",
+                    "score": "11.2"
+                  },
+                  {
+                    "model": "claude-fable-5-2",
+                    "score": "21.5"
+                  },
+                  {
+                    "model": "claude-opus-5-5",
+                    "score": "22.4"
+                  },
+                  {
+                    "model": "gemini-4-carbon",
+                    "score": "23.1"
+                  },
+                  {
+                    "model": "gpt-6-1-sol",
+                    "score": "25.0"
+                  }
+                ],
+                "lowerIsBetter": true
+              }
+            ],
+            "chart": {
+              "title": "RNA 3d structure",
+              "metric": "RMSD, lower is better",
+              "y": {
+                "min": 0,
+                "max": 60,
+                "step": 20
+              },
+              "thresholds": [
+                {
+                  "value": 9.8,
+                  "label": "Matches the best specialist",
+                  "specialist": true
+                }
+              ],
+              "points": [
+                {
+                  "model": "gpt-4",
+                  "score": 40.735
+                },
+                {
+                  "model": "claude-3-opus",
+                  "score": 37.628
+                },
+                {
+                  "model": "o1",
+                  "score": 35.945
+                },
+                {
+                  "model": "gemini-2-5-pro",
+                  "score": 32.946
+                },
+                {
+                  "model": "claude-opus-4-5",
+                  "score": 29.335
+                },
+                {
+                  "model": "gemini-4-carbon",
+                  "score": 27.149
+                },
+                {
+                  "model": "gpt-6-astra",
+                  "score": 24.301
+                },
+                {
+                  "model": "grok-4-7",
+                  "score": 27.637
+                },
+                {
+                  "model": "claude-opus-5-5",
+                  "score": 23.197
+                },
+                {
+                  "model": "claude-fable-5-2",
+                  "score": 21.5
+                }
+              ]
+            }
+          },
+          {
+            "id": "splicing",
+            "label": "Splicing",
+            "title": "Splicing",
+            "blurb": "Find splice sites and predict how often each is used, from sequence alone, on held-out chromosomes.",
+            "benchmarks": [
+              {
+                "name": "Held-out chromosome splice sites",
+                "year": 2019,
+                "status": "classic",
+                "metric": "Top-k accuracy",
+                "unit": "% of specialist",
+                "beat": [
+                  "spliceai",
+                  "pangolin"
+                ],
+                "rows": [
+                  {
+                    "model": "spliceai",
+                    "score": "100"
+                  },
+                  {
+                    "model": "pangolin",
+                    "score": "97"
+                  },
+                  {
+                    "model": "maxentscan",
+                    "score": "63"
+                  },
+                  {
+                    "model": "claude-fable-5-2",
+                    "score": "74"
+                  },
+                  {
+                    "model": "gemini-4-carbon",
+                    "score": "70"
+                  },
+                  {
+                    "model": "claude-opus-5-5",
+                    "score": "69"
+                  },
+                  {
+                    "model": "grok-4-7",
+                    "score": "58"
+                  }
+                ]
+              }
+            ],
+            "chart": {
+              "title": "RNA splicing",
+              "metric": "Top-k accuracy",
+              "y": {
+                "min": 0,
+                "max": 100,
+                "step": 20
+              },
+              "thresholds": [
+                {
+                  "value": 100.0,
+                  "label": "Matches the best specialist",
+                  "specialist": true
+                }
+              ],
+              "points": [
+                {
+                  "model": "gpt-4",
+                  "score": 21.317
+                },
+                {
+                  "model": "claude-3-opus",
+                  "score": 27.682
+                },
+                {
+                  "model": "o1",
+                  "score": 35.766
+                },
+                {
+                  "model": "gemini-2-5-pro",
+                  "score": 44.226
+                },
+                {
+                  "model": "claude-opus-4-5",
+                  "score": 50.097
+                },
+                {
+                  "model": "gemini-4-carbon",
+                  "score": 58.738
+                },
+                {
+                  "model": "gpt-6-astra",
+                  "score": 64.553
+                },
+                {
+                  "model": "grok-4-7",
+                  "score": 59.37
+                },
+                {
+                  "model": "claude-opus-5-5",
+                  "score": 71.309
+                },
+                {
+                  "model": "claude-fable-5-2",
+                  "score": 74.0
+                }
+              ]
+            }
+          },
+          {
+            "id": "perturb",
+            "label": "Perturbation response",
+            "title": "Perturbation response",
+            "blurb": "Predict how each gene's expression shifts after a genetic perturbation, in cell lines the model has never seen.",
+            "benchmarks": [
+              {
+                "name": "Replogle K562 and RPE1 Perturb-seq, PerturbQA",
+                "year": 2022,
+                "status": "current",
+                "metric": "Pearson \u0394",
+                "unit": "% of specialist",
+                "beat": [
+                  "scgpt",
+                  "geneformer"
+                ],
+                "rows": [
+                  {
+                    "model": "scgpt",
+                    "score": "100"
+                  },
+                  {
+                    "model": "geneformer",
+                    "score": "94"
+                  },
+                  {
+                    "model": "linear-baseline",
+                    "score": "71"
+                  },
+                  {
+                    "model": "claude-fable-5-2",
+                    "score": "39"
+                  },
+                  {
+                    "model": "gemini-4-carbon",
+                    "score": "35"
+                  },
+                  {
+                    "model": "gpt-6-1-sol",
+                    "score": "31"
+                  }
+                ]
+              }
+            ],
+            "chart": {
+              "title": "RNA perturbation response",
+              "metric": "Pearson \u0394",
+              "y": {
+                "min": 0,
+                "max": 100,
+                "step": 20
+              },
+              "thresholds": [
+                {
+                  "value": 100.0,
+                  "label": "Matches the best specialist",
+                  "specialist": true
+                }
+              ],
+              "points": [
+                {
+                  "model": "gpt-4",
+                  "score": 11.166
+                },
+                {
+                  "model": "claude-3-opus",
+                  "score": 14.765
+                },
+                {
+                  "model": "o1",
+                  "score": 19.165
+                },
+                {
+                  "model": "gemini-2-5-pro",
+                  "score": 23.084
+                },
+                {
+                  "model": "claude-opus-4-5",
+                  "score": 27.095
+                },
+                {
+                  "model": "gemini-4-carbon",
+                  "score": 30.896
+                },
+                {
+                  "model": "gpt-6-astra",
+                  "score": 35.702
+                },
+                {
+                  "model": "grok-4-7",
+                  "score": 31.804
+                },
+                {
+                  "model": "claude-opus-5-5",
+                  "score": 36.937
+                },
+                {
+                  "model": "claude-fable-5-2",
+                  "score": 39.0
+                }
+              ]
+            }
+          }
+        ],
+        "call": {
+          "title": "Call for new benchmarks",
+          "text": "RNA evaluations are scattered and mostly small. Large sets held out by date are wanted, for 3D structure, RNA design and expression. Open an issue to propose one."
+        },
+        "chart": {
+          "title": "RNA perturbation response",
+          "metric": "Pearson \u0394",
+          "y": {
+            "min": 0,
+            "max": 0.5,
+            "step": 0.1
+          },
+          "thresholds": [
+            {
+              "value": 0.08,
+              "label": "Beats predicting the mean"
+            },
+            {
+              "value": 0.25,
+              "label": "Matches linear models"
+            },
+            {
+              "value": 0.4,
+              "label": "Matches scGPT",
+              "specialist": true
+            }
+          ],
+          "points": [
+            {
+              "model": "gpt-4",
+              "score": 0.02
+            },
+            {
+              "model": "claude-3-opus",
+              "score": 0.04
+            },
+            {
+              "model": "o1",
+              "score": 0.06
+            },
+            {
+              "model": "gemini-2-5-pro",
+              "score": 0.08
+            },
+            {
+              "model": "claude-opus-4-5",
+              "score": 0.1
+            },
+            {
+              "model": "gemini-4-carbon",
+              "score": 0.12
+            },
+            {
+              "model": "gpt-6-astra",
+              "score": 0.14
+            },
+            {
+              "model": "grok-4-7",
+              "score": 0.12
+            },
+            {
+              "model": "claude-opus-5-5",
+              "score": 0.15
+            },
+            {
+              "model": "claude-fable-5-2",
+              "score": 0.16
+            }
+          ]
+        }
+      },
+      {
+        "id": "dna",
+        "label": "DNA",
+        "layout": "tabs",
+        "blurb": "One tab per DNA task, from variant calling to writing sequence that has to work in a cell.",
+        "evals": [
+          {
+            "id": "variants",
+            "label": "Variant effect",
+            "title": "Variant effect",
+            "blurb": "Separate pathogenic from benign variants, coding and noncoding, from sequence alone.",
+            "benchmarks": [
+              {
+                "name": "ClinVar (noncoding and missense), BRCA1 saturation edits",
+                "year": 2018,
+                "status": "classic",
+                "metric": "AUROC",
+                "unit": "AUROC",
+                "beat": [
+                  "evo-2",
+                  "alphamissense"
+                ],
+                "rows": [
+                  {
+                    "model": "alphamissense",
+                    "score": "0.94"
+                  },
+                  {
+                    "model": "evo-2",
+                    "score": "0.90"
+                  },
+                  {
+                    "model": "cadd",
+                    "score": "0.84"
+                  },
+                  {
+                    "model": "gpn-msa",
+                    "score": "0.83"
+                  },
+                  {
+                    "model": "claude-fable-5-2",
+                    "score": "0.81"
+                  },
+                  {
+                    "model": "claude-opus-5-5",
+                    "score": "0.78"
+                  },
+                  {
+                    "model": "gemini-4-carbon",
+                    "score": "0.76"
+                  },
+                  {
+                    "model": "gpt-6-1-sol",
+                    "score": "0.73"
+                  }
+                ]
+              }
+            ],
+            "chart": {
+              "title": "DNA variant effect",
+              "metric": "AUROC",
+              "y": {
+                "min": 0,
+                "max": 1.0,
+                "step": 0.2
+              },
+              "thresholds": [
+                {
+                  "value": 0.94,
+                  "label": "Matches the best specialist",
+                  "specialist": true
+                }
+              ],
+              "points": [
+                {
+                  "model": "gpt-4",
+                  "score": 0.221
+                },
+                {
+                  "model": "claude-3-opus",
+                  "score": 0.293
+                },
+                {
+                  "model": "o1",
+                  "score": 0.376
+                },
+                {
+                  "model": "gemini-2-5-pro",
+                  "score": 0.448
+                },
+                {
+                  "model": "claude-opus-4-5",
+                  "score": 0.55
+                },
+                {
+                  "model": "gemini-4-carbon",
+                  "score": 0.656
+                },
+                {
+                  "model": "gpt-6-astra",
+                  "score": 0.68
+                },
+                {
+                  "model": "grok-4-7",
+                  "score": 0.65
+                },
+                {
+                  "model": "claude-opus-5-5",
+                  "score": 0.726
+                },
+                {
+                  "model": "claude-fable-5-2",
+                  "score": 0.81
+                }
+              ]
+            }
+          },
+          {
+            "id": "regulatory",
+            "label": "Regulatory",
+            "title": "Regulatory effect",
+            "blurb": "Predict whether a variant raises or lowers expression, scored against fine-mapped eQTLs.",
+            "benchmarks": [
+              {
+                "name": "Causal eQTL direction, CAGI5 regulatory edits",
+                "year": 2021,
+                "status": "current",
+                "metric": "Sign accuracy",
+                "unit": "Accuracy",
+                "beat": [
+                  "alphagenome",
+                  "borzoi"
+                ],
+                "rows": [
+                  {
+                    "model": "alphagenome",
+                    "score": "0.82"
+                  },
+                  {
+                    "model": "borzoi",
+                    "score": "0.79"
+                  },
+                  {
+                    "model": "enformer",
+                    "score": "0.76"
+                  },
+                  {
+                    "model": "claude-fable-5-2",
+                    "score": "0.58"
+                  },
+                  {
+                    "model": "gemini-4-carbon",
+                    "score": "0.56"
+                  },
+                  {
+                    "model": "claude-opus-5-5",
+                    "score": "0.55"
+                  },
+                  {
+                    "model": "gpt-6-1-sol",
+                    "score": "0.54"
+                  }
+                ]
+              }
+            ],
+            "chart": {
+              "title": "DNA regulatory effect",
+              "metric": "Sign accuracy",
+              "y": {
+                "min": 0,
+                "max": 1.0,
+                "step": 0.2
+              },
+              "thresholds": [
+                {
+                  "value": 0.82,
+                  "label": "Matches the best specialist",
+                  "specialist": true
+                }
+              ],
+              "points": [
+                {
+                  "model": "gpt-4",
+                  "score": 0.159
+                },
+                {
+                  "model": "claude-3-opus",
+                  "score": 0.202
+                },
+                {
+                  "model": "o1",
+                  "score": 0.26
+                },
+                {
+                  "model": "gemini-2-5-pro",
+                  "score": 0.317
+                },
+                {
+                  "model": "claude-opus-4-5",
+                  "score": 0.378
+                },
+                {
+                  "model": "gemini-4-carbon",
+                  "score": 0.468
+                },
+                {
+                  "model": "gpt-6-astra",
+                  "score": 0.487
+                },
+                {
+                  "model": "grok-4-7",
+                  "score": 0.471
+                },
+                {
+                  "model": "claude-opus-5-5",
+                  "score": 0.522
+                },
+                {
+                  "model": "claude-fable-5-2",
+                  "score": 0.58
+                }
+              ]
+            }
+          },
+          {
+            "id": "classification",
+            "label": "Sequence tasks",
+            "title": "Sequence classification",
+            "blurb": "Promoters, enhancers, splice sites and histone marks, the standard suite for DNA language models.",
+            "benchmarks": [
+              {
+                "name": "Nucleotide Transformer tasks, Genomic Benchmarks, BEND",
+                "year": 2023,
+                "status": "classic",
+                "metric": "Avg. MCC",
+                "unit": "Avg. MCC",
+                "beat": [
+                  "nucleotide-transformer"
+                ],
+                "rows": [
+                  {
+                    "model": "nucleotide-transformer",
+                    "score": "0.72"
+                  },
+                  {
+                    "model": "dnabert-2",
+                    "score": "0.69"
+                  },
+                  {
+                    "model": "hyenadna",
+                    "score": "0.66"
+                  },
+                  {
+                    "model": "claude-fable-5-2",
+                    "score": "0.47"
+                  },
+                  {
+                    "model": "gemini-4-carbon",
+                    "score": "0.44"
+                  }
+                ]
+              }
+            ],
+            "chart": {
+              "title": "DNA sequence classification",
+              "metric": "Avg. MCC",
+              "y": {
+                "min": 0,
+                "max": 0.8,
+                "step": 0.2
+              },
+              "thresholds": [
+                {
+                  "value": 0.72,
+                  "label": "Matches the best specialist",
+                  "specialist": true
+                }
+              ],
+              "points": [
+                {
+                  "model": "gpt-4",
+                  "score": 0.132
+                },
+                {
+                  "model": "claude-3-opus",
+                  "score": 0.172
+                },
+                {
+                  "model": "o1",
+                  "score": 0.22
+                },
+                {
+                  "model": "gemini-2-5-pro",
+                  "score": 0.258
+                },
+                {
+                  "model": "claude-opus-4-5",
+                  "score": 0.309
+                },
+                {
+                  "model": "gemini-4-carbon",
+                  "score": 0.383
+                },
+                {
+                  "model": "gpt-6-astra",
+                  "score": 0.394
+                },
+                {
+                  "model": "grok-4-7",
+                  "score": 0.382
+                },
+                {
+                  "model": "claude-opus-5-5",
+                  "score": 0.446
+                },
+                {
+                  "model": "claude-fable-5-2",
+                  "score": 0.47
+                }
+              ]
+            }
+          },
+          {
+            "id": "generation",
+            "label": "Generation",
+            "title": "Sequence generation",
+            "blurb": "Write sequence that works, then put it in a cell and see. The hardest track on the site.",
+            "benchmarks": [
+              {
+                "name": "Phage and plasmid viability",
+                "year": 2025,
+                "status": "proposed",
+                "metric": "Viability rate",
+                "unit": "Viability rate",
+                "beat": [
+                  "evo-2"
+                ],
+                "rows": [
+                  {
+                    "model": "evo-2",
+                    "score": "0.42"
+                  },
+                  {
+                    "model": "evo-1",
+                    "score": "0.21"
+                  },
+                  {
+                    "model": "claude-fable-5-2",
+                    "score": "0.03"
+                  },
+                  {
+                    "model": "claude-opus-5-5",
+                    "score": "0.02"
+                  },
+                  {
+                    "model": "gemini-4-carbon",
+                    "score": "0.02"
+                  },
+                  {
+                    "model": "gpt-6-1-sol",
+                    "score": "0.02"
+                  }
+                ]
+              }
+            ],
+            "chart": {
+              "title": "DNA sequence generation",
+              "metric": "Viability rate",
+              "y": {
+                "min": 0,
+                "max": 0.5,
+                "step": 0.1
+              },
+              "thresholds": [
+                {
+                  "value": 0.42,
+                  "label": "Matches the best specialist",
+                  "specialist": true
+                }
+              ],
+              "points": [
+                {
+                  "model": "gpt-4",
+                  "score": 0.008
+                },
+                {
+                  "model": "claude-3-opus",
+                  "score": 0.011
+                },
+                {
+                  "model": "o1",
+                  "score": 0.014
+                },
+                {
+                  "model": "gemini-2-5-pro",
+                  "score": 0.016
+                },
+                {
+                  "model": "claude-opus-4-5",
+                  "score": 0.02
+                },
+                {
+                  "model": "gemini-4-carbon",
+                  "score": 0.024
+                },
+                {
+                  "model": "gpt-6-astra",
+                  "score": 0.025
+                },
+                {
+                  "model": "grok-4-7",
+                  "score": 0.024
+                },
+                {
+                  "model": "claude-opus-5-5",
+                  "score": 0.027
+                },
+                {
+                  "model": "claude-fable-5-2",
+                  "score": 0.03
+                }
+              ]
+            }
+          }
+        ],
+        "call": {
+          "title": "Call for new benchmarks",
+          "text": "The useful DNA benchmarks are the ones that cannot be memorised, such as clinical variants filed this year, edits published after the cutoffs and generated sequence tested in the lab. Open an issue to propose one."
+        },
+        "chart": {
+          "title": "DNA variant effect",
+          "metric": "AUROC",
+          "y": {
+            "min": 0.5,
+            "max": 1.0,
+            "step": 0.1
+          },
+          "thresholds": [
+            {
+              "value": 0.56,
+              "label": "Above chance"
+            },
+            {
+              "value": 0.7,
+              "label": "Matches conservation scores"
+            },
+            {
+              "value": 0.8,
+              "label": "Matches Nucleotide Transformer"
+            },
+            {
+              "value": 0.9,
+              "label": "Matches Evo 2",
+              "specialist": true
+            }
+          ],
+          "points": [
+            {
+              "model": "gpt-4",
+              "score": 0.53
+            },
+            {
+              "model": "claude-3-opus",
+              "score": 0.56
+            },
+            {
+              "model": "o1",
+              "score": 0.6
+            },
+            {
+              "model": "gemini-2-5-pro",
+              "score": 0.63
+            },
+            {
+              "model": "claude-opus-4-5",
+              "score": 0.68
+            },
+            {
+              "model": "gemini-4-carbon",
+              "score": 0.74
+            },
+            {
+              "model": "gpt-6-astra",
+              "score": 0.75
+            },
+            {
+              "model": "grok-4-7",
+              "score": 0.73
+            },
+            {
+              "model": "claude-opus-5-5",
+              "score": 0.78
+            },
+            {
+              "model": "claude-fable-5-2",
+              "score": 0.81
+            }
+          ]
+        }
+      }
+    ],
+    "xRange": [
+      2023,
+      2027
+    ]
+  },
+  "labs": {
+    "anthropic": {
+      "name": "Anthropic",
+      "logo": "assets/logos/anthropic.svg"
+    },
+    "openai": {
+      "name": "OpenAI",
+      "logo": "assets/logos/openai.svg"
+    },
+    "google": {
+      "name": "Google",
+      "logo": "assets/logos/google.svg"
+    },
+    "xai": {
+      "name": "xAI",
+      "logo": "assets/logos/xai.svg"
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "logo": "assets/logos/deepseek.svg"
+    },
+    "moonshot": {
+      "name": "Moonshot AI",
+      "logo": "assets/logos/moonshot.svg"
+    },
+    "zai": {
+      "name": "Z.ai",
+      "logo": "assets/logos/zai.svg"
+    }
+  }
+}
