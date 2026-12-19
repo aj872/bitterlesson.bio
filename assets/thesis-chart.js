@@ -79,7 +79,7 @@
       }).join('')}
       <path d="${step}" fill="none" stroke="${G}" stroke-width="2.5"/>
       <path d="M${lx} ${ly - 11} V${top + 14}" stroke="${G}" stroke-width="1.2" stroke-dasharray="2 4"/>
-      <text x="${lx}" y="${top + 10}" font-size="18" fill="${G}" text-anchor="middle">?</text>
+      <text x="${lx}" y="${top + 11}" font-size="21.2" fill="${G}" text-anchor="middle">?</text>
       ${pts.filter(p => !front.includes(p) && p[2] >= lo).map(p => `<circle class="pt" tabindex="0" role="img" aria-label="${p[0]}, ${p[2].toFixed(3)}, released ${fmt(p[1])}" data-n="${p[0]}" data-s="${p[2].toFixed(3)}" data-d="${fmt(p[1])}" cx="${x(p[1])}" cy="${y(p[2])}" r="5" fill="${G}" fill-opacity="0.35"/>`).join('')}
       ${front.map(p => `<g class="pt" tabindex="0" role="img" aria-label="${p[0]}, ${p[2].toFixed(3)}, released ${fmt(p[1])}" data-n="${p[0]}" data-s="${p[2].toFixed(3)}" data-d="${fmt(p[1])}"><circle cx="${x(p[1])}" cy="${y(p[2])}" r="9" fill="#fff" stroke="${G}" stroke-width="1.5"/><image href="assets/logos/${p[3]}.svg" x="${x(p[1]) - 6}" y="${y(p[2]) - 6}" width="12" height="12"/></g>`).join('')}
       <text x="${x(front[0][1]) - 10}" y="${y(front[0][2]) - 14}" font-size="13" fill="${G}" stroke="#FBFBF8" stroke-width="4" paint-order="stroke">${front[0][0]} ${front[0][2].toFixed(2)}</text>
