@@ -211,9 +211,9 @@ td.bar-cell { padding-right: 0; }
 /* Thesis block */
 .thesis { padding-bottom: 24px; }
 .thesis-block { padding-bottom: 64px; }
-.thesis-block p { font-size: 22px; line-height: 1.6; color: var(--muted); margin: 0; max-width: 760px; }
+.thesis-block p { font-size: 20px; line-height: 1.6; color: var(--muted); margin: 0; max-width: 760px; }
 .thesis-block p + p { margin-top: 1em; }
-.thesis-block { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.thesis-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 48px; align-items: start; }
 .thesis-fig { margin: 0; }
 .thesis-side { position: sticky; top: 24px; }
 .tf-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
@@ -228,8 +228,8 @@ td.bar-cell { padding-right: 0; }
 .contrib-btn-alt { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
 .contrib-btn-alt:hover { background: var(--ink); color: var(--paper); }
 .contrib-btn:not(.contrib-btn-alt):hover { background: #5865F2; }
-.thesis-fig .tf-title { font-size: 21px; color: var(--ink); }
-.thesis-fig p.tf-sub, .thesis-fig p.tf-note { font-size: 15px; line-height: 1.45; color: var(--faint); margin: 4px 0 10px; max-width: none; }
+.thesis-fig .tf-title { font-size: 22px; color: var(--ink); }
+.thesis-fig p.tf-sub, .thesis-fig p.tf-note { font-size: 16px; line-height: 1.45; color: var(--faint); margin: 4px 0 10px; max-width: none; }
 .thesis-fig p.tf-note { margin-top: 8px; }
 .thesis-fig .pt { cursor: pointer; }
 .thesis-fig .pt:hover circle, .thesis-fig .pt:focus-visible circle { fill-opacity: 0.85; }
