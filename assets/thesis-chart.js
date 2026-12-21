@@ -82,7 +82,7 @@
       ${[[`Best specialist, ${topName} (${best.toFixed(2)})`, best, true]].concat(refs.map(r => [r[0], r[1], false])).map(o => {
         const yy = y(o[1]);
         return `<line x1="${L}" x2="${R}" y1="${yy}" y2="${yy}" stroke="${S}" stroke-width="${o[2] ? 2 : 1.2}" stroke-opacity="${o[2] ? 1 : 0.6}" stroke-dasharray="${o[2] ? '6 5' : '3 4'}"/>`
-          + `<text x="${L + 4}" y="${yy - 5}" font-size="${fs(o[2] ? 12 : 11)}" fill="${S}" fill-opacity="${o[2] ? 1 : 0.85}" stroke="#FBFBF8" stroke-width="3.5" paint-order="stroke">${o[0]}</text>`;
+          + `<text x="${L + 4}" y="${yy - 6}" font-size="${fs(o[2] ? 15 : 14)}" fill="${S}" fill-opacity="${o[2] ? 1 : 0.85}" stroke="#FBFBF8" stroke-width="3.5" paint-order="stroke">${o[0]}</text>`;
       }).join('')}
       <path d="${step}" fill="none" stroke="${G}" stroke-width="2.5"/>
       <path d="M${lx} ${ly - 11} V${top + 14}" stroke="${G}" stroke-width="1.2" stroke-dasharray="2 4"/>
