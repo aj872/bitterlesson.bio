@@ -45,7 +45,7 @@
 
   const DOGMA_QUESTIONS = {
     dna: 'Can LLMs score variants better than AlphaGenome, or generate genomes better than Evo 2?',
-    rna: 'Can LLMs predict perturbation effects better than leading virtual cell models, or fold RNA better than AlphaFold 3?',
+    rna: 'Can LLMs predict perturbation effects better than leading virtual cell models, or fold RNA better than dedicated RNA structure models?',
     protein: 'Can LLMs fold proteins better than AlphaFold, or dock better than Chai-1?'
   };
 
