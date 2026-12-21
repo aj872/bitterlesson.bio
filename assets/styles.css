@@ -290,3 +290,9 @@ td.bar-cell { padding-right: 0; }
 .dogma .tab:hover .dogma-q, .dogma .tab:focus-visible .dogma-q { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 @media (hover: none) { .dogma-q { display: none; } }
 @media (prefers-reduced-motion: reduce) { .dogma-q { transition: none; } }
+
+/* Logo mark in the header, Discord-coloured join button */
+.brand { display: inline-flex; align-items: center; }
+.brand img { width: 28px; height: 28px; flex: none; margin-right: 10px; }
+.contrib-btn.contrib-discord { display: inline-flex; align-items: center; gap: 10px; background: #5865F2; color: #fff; border-radius: 4px; }
+.contrib-btn.contrib-discord:hover { background: #4752C4; color: #fff; }
