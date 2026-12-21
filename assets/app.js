@@ -43,6 +43,12 @@
     protein: `<svg class="dogma-icon" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#111311" stroke-width="1.6"><circle cx="24" cy="22" r="9" fill="#E8795A"/><circle cx="38" cy="18" r="8" fill="#F2A65A"/><circle cx="44" cy="32" r="9" fill="#E8795A"/><circle cx="30" cy="36" r="9" fill="#F2C35A"/><circle cx="18" cy="38" r="7" fill="#F2A65A"/><circle cx="36" cy="47" r="7" fill="#E8795A"/></g></svg>`
   };
 
+  const DOGMA_QUESTIONS = {
+    dna: 'Can LLMs score variants better than AlphaGenome, or generate genomes better than Evo 2?',
+    rna: 'Can LLMs predict perturbation effects better than leading virtual cell models, or fold RNA better than AlphaFold 3?',
+    protein: 'Can LLMs fold proteins better than AlphaFold, or dock better than Chai-1?'
+  };
+
   /* ---------- Tabs (shared by frontier and tracks) ---------- */
   function makeTabs(container, items, initialId, onPick, render, between) {
     const buttons = items.map((item) => {
@@ -290,7 +296,7 @@
       const order = ['dna', 'rna', 'protein'];
       const fields = data.benchmarks.fields.slice().sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
       makeTabs($('field-tabs'), fields, params.get('field') || 'protein', (f) => drawField(f, data, params),
-        (f) => `${DOGMA_ICONS[f.id] || ''}<span class="dogma-label">${f.label}</span><span class="dogma-sub">${(f.evals || []).length} categories</span>`,
+        (f) => `${DOGMA_ICONS[f.id] || ''}<span class="dogma-label">${f.label}</span><span class="dogma-sub">${(f.evals || []).length} categories</span>${DOGMA_QUESTIONS[f.id] ? `<span class="dogma-q" role="tooltip">${DOGMA_QUESTIONS[f.id]}</span>` : ''}`,
         (a, b) => `<svg viewBox="0 0 60 16" width="60" height="16"><path d="M2 8H54M48 3l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>${a.id === 'dna' ? 'transcription' : 'translation'}</span>`);
     })
     .catch((err) => {

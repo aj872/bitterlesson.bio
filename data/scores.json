@@ -232,7 +232,6 @@
       {
         "id": "protein",
         "label": "Protein",
-        "blurb": "One tab per protein task, from reading a mutation to designing a binder. Each table ranks general models against the specialists built for the task.",
         "call": {
           "title": "Call for new benchmarks",
           "text": "Protein benchmarks age fast, and a saturated benchmark measures nothing. Newly published deep mutational scans, structures released after the current cutoffs and binder design rounds with wet-lab readouts are all wanted. If you run one, open an issue."
@@ -792,7 +791,6 @@
         "id": "rna",
         "label": "RNA",
         "layout": "tabs",
-        "blurb": "One tab per RNA task. RNA is the thinnest field of the three, and the gaps below are part of the point.",
         "evals": [
           {
             "id": "secondary",

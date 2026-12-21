@@ -282,3 +282,11 @@ td.bar-cell { padding-right: 0; }
   .dogma .tab { width: auto; grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 10px 6px; }
   .dogma .dogma-icon { grid-row: auto; width: 36px; height: 36px; }
 }
+
+/* Hover question on each field card */
+.dogma .tab { position: relative; }
+.dogma-q { position: absolute; left: 50%; top: calc(100% + 10px); transform: translate(-50%, -4px); width: 280px; padding: 12px 14px; background: var(--ink); color: var(--paper); font-size: 15px; line-height: 1.45; text-align: left; border-radius: 6px; box-shadow: 0 8px 24px rgba(17,19,17,.18); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, transform .15s; z-index: 5; grid-column: 1 / -1; }
+.dogma-q::before { content: ""; position: absolute; left: 50%; top: -6px; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: var(--ink); }
+.dogma .tab:hover .dogma-q, .dogma .tab:focus-visible .dogma-q { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+@media (hover: none) { .dogma-q { display: none; } }
+@media (prefers-reduced-motion: reduce) { .dogma-q { transition: none; } }
