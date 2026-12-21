@@ -290,7 +290,7 @@
       const order = ['dna', 'rna', 'protein'];
       const fields = data.benchmarks.fields.slice().sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
       makeTabs($('field-tabs'), fields, params.get('field') || 'protein', (f) => drawField(f, data, params),
-        (f) => `${DOGMA_ICONS[f.id] || ''}<span class="dogma-label">${f.label}</span><span class="dogma-sub">${(f.evals || []).length} benchmarks</span>`,
+        (f) => `${DOGMA_ICONS[f.id] || ''}<span class="dogma-label">${f.label}</span><span class="dogma-sub">${(f.evals || []).length} categories</span>`,
         (a, b) => `<svg viewBox="0 0 60 16" width="60" height="16"><path d="M2 8H54M48 3l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>${a.id === 'dna' ? 'transcription' : 'translation'}</span>`);
     })
     .catch((err) => {

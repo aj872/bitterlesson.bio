@@ -272,3 +272,13 @@ td.bar-cell { padding-right: 0; }
   .dogma-arrow span { display: none; }
   .dogma-arrow svg { width: 20px; }
 }
+
+/* Wider, more rectangular field cards: icon on the left, label and count on the right */
+.dogma .tab { width: 250px; grid-template-columns: auto 1fr; grid-template-rows: auto auto; justify-items: start; align-items: center; column-gap: 14px; row-gap: 0; padding: 14px 20px; border-radius: 6px; text-align: left; }
+.dogma .dogma-icon { grid-row: 1 / 3; width: 52px; height: 52px; }
+.dogma .dogma-label { align-self: end; line-height: 1.15; }
+.dogma .dogma-sub { align-self: start; }
+@media (max-width: 720px) {
+  .dogma .tab { width: auto; grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 10px 6px; }
+  .dogma .dogma-icon { grid-row: auto; width: 36px; height: 36px; }
+}
