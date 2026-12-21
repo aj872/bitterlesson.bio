@@ -284,7 +284,7 @@
 
     const call = $('field-call');
     call.textContent = '';
-    if (field.call) append(call, [el('a', { href: 'https://github.com/aj872/bitterlesson.bio/issues', text: 'Suggest a benchmark' })]);
+    if (field.call) append(call, [el('a', { href: 'https://github.com/bitterlessonbio/bitterlessonbio/issues', text: 'Suggest a benchmark' })]);
   }
 
   /* ---------- Boot ---------- */
