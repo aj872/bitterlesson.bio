@@ -35,14 +35,26 @@
     });
   }
 
+
+  /* ---------- Central dogma icons for the field tabs ---------- */
+  const DOGMA_ICONS = {
+    dna: `<svg class="dogma-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20C20 20 20 44 32 44S44 20 56 20" fill="none" stroke="#7C5CD6" stroke-width="3.5" stroke-linecap="round"/><path d="M8 44C20 44 20 20 32 20S44 44 56 44" fill="none" stroke="#4C8BD4" stroke-width="3.5" stroke-linecap="round"/><g stroke="#B8B9B0" stroke-width="2.5" stroke-linecap="round"><path d="M14 24V40M21 30V34M43 30V34M50 24V40"/></g></svg>`,
+    rna: `<svg class="dogma-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 32C14 18 22 18 30 32S46 46 58 32" fill="none" stroke="#3E9E6A" stroke-width="3.5" stroke-linecap="round"/><g stroke="#3E9E6A" stroke-width="2.5" stroke-linecap="round" opacity=".55"><path d="M12 25V17M20 21V13M28 28V20M36 37V45M44 41V49M52 38V46"/></g></svg>`,
+    protein: `<svg class="dogma-icon" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#111311" stroke-width="1.6"><circle cx="24" cy="22" r="9" fill="#E8795A"/><circle cx="38" cy="18" r="8" fill="#F2A65A"/><circle cx="44" cy="32" r="9" fill="#E8795A"/><circle cx="30" cy="36" r="9" fill="#F2C35A"/><circle cx="18" cy="38" r="7" fill="#F2A65A"/><circle cx="36" cy="47" r="7" fill="#E8795A"/></g></svg>`
+  };
+
   /* ---------- Tabs (shared by frontier and tracks) ---------- */
-  function makeTabs(container, items, initialId, onPick) {
-    const buttons = items.map((item) => el('button', {
-      class: 'tab', role: 'tab', type: 'button', id: `${container.id}-${item.id}`,
-      'aria-controls': container.nextElementSibling ? container.nextElementSibling.id : null,
-      text: item.label,
-      onclick: () => select(item.id, true)
-    }));
+  function makeTabs(container, items, initialId, onPick, render, between) {
+    const buttons = items.map((item) => {
+      const b = el('button', {
+        class: 'tab', role: 'tab', type: 'button', id: `${container.id}-${item.id}`,
+        'aria-controls': container.nextElementSibling ? container.nextElementSibling.id : null,
+        text: render ? null : item.label,
+        onclick: () => select(item.id, true)
+      });
+      if (render) b.innerHTML = render(item);
+      return b;
+    });
     function select(id, focus) {
       buttons.forEach((b, i) => {
         const on = items[i].id === id;
@@ -64,7 +76,10 @@
       e.preventDefault();
       select(items[j].id, true);
     });
-    append(container, buttons);
+    buttons.forEach((b, i) => {
+      if (i && between) { const sep = el('span', { class: 'dogma-arrow', 'aria-hidden': 'true' }); sep.innerHTML = between(items[i - 1], items[i]); container.appendChild(sep); }
+      container.appendChild(b);
+    });
     select(items.some((i) => i.id === initialId) ? initialId : items[0].id, false);
   }
 
@@ -271,7 +286,12 @@
     .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
     .then((data) => {
       const params = new URLSearchParams(location.search);
-      makeTabs($('field-tabs'), data.benchmarks.fields, params.get('field'), (f) => drawField(f, data, params));
+      // Central dogma order, DNA to RNA to protein; protein stays the default view.
+      const order = ['dna', 'rna', 'protein'];
+      const fields = data.benchmarks.fields.slice().sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+      makeTabs($('field-tabs'), fields, params.get('field') || 'protein', (f) => drawField(f, data, params),
+        (f) => `${DOGMA_ICONS[f.id] || ''}<span class="dogma-label">${f.label}</span><span class="dogma-sub">${(f.evals || []).length} benchmarks</span>`,
+        (a, b) => `<svg viewBox="0 0 60 16" width="60" height="16"><path d="M2 8H54M48 3l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>${a.id === 'dna' ? 'transcription' : 'translation'}</span>`);
     })
     .catch((err) => {
       console.error(err);

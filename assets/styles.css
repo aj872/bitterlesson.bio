@@ -237,3 +237,38 @@ td.bar-cell { padding-right: 0; }
 .thesis-fig svg { display: block; width: 100%; height: auto; font-family: var(--serif); }
 @media (max-width: 900px) { .thesis-block { grid-template-columns: minmax(0, 1fr); gap: 32px; } .thesis-side { position: static; } }
 @media (max-width: 640px) { .thesis-block p { font-size: 19px; } }
+
+/* Full-width progress chart, then the essay */
+.thesis-chart { padding-bottom: 48px; }
+.thesis-chart .thesis-fig { border-top: 1px solid var(--rule); padding-top: 28px; }
+.tf-title { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; font-weight: 500; }
+.tf-sub { font-size: 17px; color: var(--faint); margin: 6px 0 12px; }
+#tf-plot svg { display: block; width: 100%; height: auto; font-family: var(--serif); }
+.tf-note { font-size: 15px; color: var(--faint); }
+.thesis-block { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+@media (max-width: 860px) { .thesis-block { grid-template-columns: minmax(0, 1fr); gap: 24px; } .thesis-side { position: static; } }
+
+/* Field tabs as the central dogma: DNA → RNA → Protein */
+.dogma-head { text-align: center; padding-top: 32px; border-top: 1px solid var(--rule); }
+.dogma-head .bm-heading { margin: 24px 0 8px; font-size: clamp(28px, 3.4vw, 40px); font-weight: 500; }
+.dogma-hint { font-size: 18px; color: var(--muted); margin: 0 0 28px; }
+.tabs.dogma { justify-content: center; align-items: center; gap: 8px; border-bottom: 0; margin-bottom: 8px; }
+.dogma .tab { display: grid; justify-items: center; gap: 4px; width: 200px; padding: 18px 16px 16px; margin: 0; border: 1.5px solid var(--rule); border-radius: 14px; background: #fff; color: var(--muted); box-shadow: 0 1px 2px rgba(17,19,17,.06); transition: transform .15s, box-shadow .15s, border-color .15s; }
+.dogma .tab:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(17,19,17,.10); color: var(--ink); }
+.dogma .tab[aria-selected="true"] { border: 2px solid var(--ink); color: var(--ink); box-shadow: 0 6px 18px rgba(17,19,17,.12); }
+.dogma .tab[aria-selected="false"] .dogma-icon { opacity: .7; }
+.dogma-icon { width: 64px; height: 64px; }
+.dogma-label { font-size: 24px; font-weight: 500; }
+.dogma-sub { font-size: 14px; color: var(--faint); }
+.dogma-arrow { display: grid; justify-items: center; gap: 2px; color: var(--faint); font-size: 13px; padding: 0 4px; }
+.dogma + .field-panel .bm-heading { display: none; }
+@media (prefers-reduced-motion: reduce) { .dogma .tab { transition: none; } .dogma .tab:hover { transform: none; } }
+@media (max-width: 720px) {
+  .tabs.dogma { flex-wrap: nowrap; gap: 4px; }
+  .dogma .tab { width: auto; flex: 1 1 0; padding: 12px 6px; }
+  .dogma-icon { width: 40px; height: 40px; }
+  .dogma-label { font-size: 19px; }
+  .dogma-sub { font-size: 12px; }
+  .dogma-arrow span { display: none; }
+  .dogma-arrow svg { width: 20px; }
+}

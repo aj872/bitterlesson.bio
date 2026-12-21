@@ -42,6 +42,11 @@
     <p class="thesis-line">Evaluating general language models against specialist models across the central dogma.</p>
   </section>
 
+  <!-- Progress chart, full width. -->
+  <section class="wrap thesis-chart">
+    <figure class="thesis-fig" id="thesis-fig"></figure>
+  </section>
+
   <!-- Thesis block (slot 06). -->
   <section class="wrap thesis-block" id="thesis">
     <div class="thesis-copy">
@@ -51,7 +56,6 @@
     <p>bitterlesson.bio tracks how close general large language models have come to the best specialist models on each task across the central dogma. We believe this is one of the most important capabilities of language models to measure, both for scientific progress and for safety, which is why the project is committed to being open source.</p>
     </div>
     <div class="thesis-side">
-    <figure class="thesis-fig" id="thesis-fig"></figure>
     <aside class="contrib">
       <h3>Call for contributions</h3>
       <p>Measuring what general models can really do in biology takes new benchmarks, built from data published after their training cutoffs so it cannot be memorized. New assays, held-out datasets, specialist baselines and collaborators are all welcome.</p>
@@ -64,9 +68,12 @@
   </section>
 
   <section id="benchmarks" class="wrap block">
-    <div class="tabs" role="tablist" aria-label="Field" id="field-tabs"></div>
+    <div class="dogma-head">
+      <h2 class="bm-heading">Benchmarks across the central dogma</h2>
+      <p class="dogma-hint">Pick a field to see how general models compare with the specialists.</p>
+    </div>
+    <div class="tabs dogma" role="tablist" aria-label="Field" id="field-tabs"></div>
     <div id="field-panel" role="tabpanel" class="field-panel">
-      <h2 class="bm-heading">Benchmarks</h2>
       <p class="field-blurb" id="field-blurb"></p>
       <div id="field-body"></div>
       <aside class="call" id="field-call"></aside>

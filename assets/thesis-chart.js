@@ -46,7 +46,14 @@
   const refs = [['Beats ESM3 (0.46)', 0.458], ['Beats ESM2-650M (0.43)', 0.432]];
 
   const G = '#2D4BF0', S = '#C2410C', F = '#6B6D66', T = '#EEEEE8';
-  const W = 560, H = 400, L = 52, R = 550, top = 34, bot = 352;
+  // The chart is drawn at its real width (never narrower than 560, which then scales down on phones).
+  let W = 560, H = 400, L = 52, R = 550, top = 34, bot = 352;
+  const fs = n => W >= 800 ? +(n * 1.2).toFixed(1) : n;
+  function size() {
+    const w = Math.max(560, Math.round(fig.clientWidth || 560));
+    W = w; H = w < 800 ? 400 : Math.round(Math.min(520, Math.max(420, w * 0.4)));
+    L = 60; R = W - 14; top = 34; bot = H - 48;
+  }
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const fmt = s => { const [Y, M, D] = s.split('-').map(Number); return MON[M - 1] + ' ' + D + (Y === 2025 ? ' 2025' : ''); };
   const t = s => { const [Y, M, D] = s.split('-').map(Number); return Date.UTC(Y, M - 1, D); };
@@ -69,35 +76,46 @@
     for (let v = Math.ceil(lo / tickStep) * tickStep; v < hi; v += tickStep) ticks.push(+v.toFixed(2));
     return `
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The best general model of each release climbs through the field of 95 specialist predictors, ending above ${beaten} of them.">
-      <text transform="translate(12,${(top + bot) / 2}) rotate(-90)" font-size="12" fill="${F}" text-anchor="middle">Spearman ρ</text>
-      ${ticks.map(v => `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="${T}"/><text x="${L - 6}" y="${y(v) + 4}" font-size="12" fill="${F}" text-anchor="end">${v.toFixed(2)}</text>`).join('')}
-      ${[['Aug 2025', '2025-08-01'], ['Nov', '2025-11-01'], ['Feb 2026', '2026-02-01'], ['May', '2026-05-01'], ['Aug', '2026-08-01'], ['Nov', '2026-11-01']].map(m => `<text x="${x(m[1])}" y="${bot + 22}" font-size="11" fill="${F}" text-anchor="middle">${m[0]}</text>`).join('')}
+      <text transform="translate(12,${(top + bot) / 2}) rotate(-90)" font-size="${fs(12)}" fill="${F}" text-anchor="middle">Spearman ρ</text>
+      ${ticks.map(v => `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="${T}"/><text x="${L - 6}" y="${y(v) + 4}" font-size="${fs(12)}" fill="${F}" text-anchor="end">${v.toFixed(2)}</text>`).join('')}
+      ${[['Aug 2025', '2025-08-01'], ['Nov', '2025-11-01'], ['Feb 2026', '2026-02-01'], ['May', '2026-05-01'], ['Aug', '2026-08-01'], ['Nov', '2026-11-01']].map(m => `<text x="${x(m[1])}" y="${bot + 22}" font-size="${fs(11)}" fill="${F}" text-anchor="middle">${m[0]}</text>`).join('')}
       ${[[`Best specialist, ${topName} (${best.toFixed(2)})`, best, true]].concat(refs.map(r => [r[0], r[1], false])).map(o => {
         const yy = y(o[1]);
         return `<line x1="${L}" x2="${R}" y1="${yy}" y2="${yy}" stroke="${S}" stroke-width="${o[2] ? 2 : 1.2}" stroke-opacity="${o[2] ? 1 : 0.6}" stroke-dasharray="${o[2] ? '6 5' : '3 4'}"/>`
-          + `<text x="${L + 4}" y="${yy - 5}" font-size="${o[2] ? 12 : 11}" fill="${S}" fill-opacity="${o[2] ? 1 : 0.85}" stroke="#FBFBF8" stroke-width="3.5" paint-order="stroke">${o[0]}</text>`;
+          + `<text x="${L + 4}" y="${yy - 5}" font-size="${fs(o[2] ? 12 : 11)}" fill="${S}" fill-opacity="${o[2] ? 1 : 0.85}" stroke="#FBFBF8" stroke-width="3.5" paint-order="stroke">${o[0]}</text>`;
       }).join('')}
       <path d="${step}" fill="none" stroke="${G}" stroke-width="2.5"/>
       <path d="M${lx} ${ly - 11} V${top + 14}" stroke="${G}" stroke-width="1.2" stroke-dasharray="2 4"/>
-      <text x="${lx}" y="${top + 11}" font-size="21.2" fill="${G}" text-anchor="middle">?</text>
-      ${pts.filter(p => !front.includes(p) && p[2] >= lo).map(p => `<circle class="pt" tabindex="0" role="img" aria-label="${p[0]}, ${p[2].toFixed(3)}, released ${fmt(p[1])}" data-n="${p[0]}" data-s="${p[2].toFixed(3)}" data-d="${fmt(p[1])}" cx="${x(p[1])}" cy="${y(p[2])}" r="5" fill="${G}" fill-opacity="0.35"/>`).join('')}
-      ${front.map(p => `<g class="pt" tabindex="0" role="img" aria-label="${p[0]}, ${p[2].toFixed(3)}, released ${fmt(p[1])}" data-n="${p[0]}" data-s="${p[2].toFixed(3)}" data-d="${fmt(p[1])}"><circle cx="${x(p[1])}" cy="${y(p[2])}" r="9" fill="#fff" stroke="${G}" stroke-width="1.5"/><image href="assets/logos/${p[3]}.svg" x="${x(p[1]) - 6}" y="${y(p[2]) - 6}" width="12" height="12"/></g>`).join('')}
-      <text x="${x(front[0][1]) - 10}" y="${y(front[0][2]) - 14}" font-size="13" fill="${G}" stroke="#FBFBF8" stroke-width="4" paint-order="stroke">${front[0][0]} ${front[0][2].toFixed(2)}</text>
-      <text x="${lx - 13}" y="${ly + 3}" font-size="13" fill="${G}" text-anchor="end" stroke="#FBFBF8" stroke-width="4" paint-order="stroke">${last[0]} ${last[2].toFixed(2)}</text>
-      <text x="${x(front[0][1]) - 10}" y="${y(front[0][2]) + 24}" font-size="11" fill="${F}" stroke="#FBFBF8" stroke-width="3.5" paint-order="stroke">${fmt(front[0][1])}</text>
-      <text x="${lx - 13}" y="${ly + 33}" font-size="11" fill="${F}" text-anchor="end" stroke="#FBFBF8" stroke-width="3.5" paint-order="stroke">${fmt(last[1])}</text>
-      <text x="${lx - 13}" y="${ly + 18}" font-size="12" fill="${F}" text-anchor="end" stroke="#FBFBF8" stroke-width="4" paint-order="stroke">above ${beaten} of 95 specialists</text>
-      <g id="tf-tip" style="display:none"><rect rx="3" fill="#111311"/><text font-size="11.5" fill="#fff"></text></g>
+      <text x="${lx}" y="${top + 11}" font-size="${fs(21.2)}" fill="${G}" text-anchor="middle">?</text>
+      ${pts.filter(p => !front.includes(p) && p[2] >= lo).map(p => `<circle class="pt" tabindex="0" role="img" aria-label="${p[0]}, ${p[2].toFixed(3)}, released ${fmt(p[1])}" data-n="${p[0]}" data-s="${p[2].toFixed(3)}" data-d="${fmt(p[1])}" cx="${x(p[1])}" cy="${y(p[2])}" r="${W >= 800 ? 6 : 5}" fill="${G}" fill-opacity="0.35"/>`).join('')}
+      ${front.map(p => `<g class="pt" tabindex="0" role="img" aria-label="${p[0]}, ${p[2].toFixed(3)}, released ${fmt(p[1])}" data-n="${p[0]}" data-s="${p[2].toFixed(3)}" data-d="${fmt(p[1])}"><circle cx="${x(p[1])}" cy="${y(p[2])}" r="${W >= 800 ? 12 : 9}" fill="#fff" stroke="${G}" stroke-width="1.5"/><image href="assets/logos/${p[3]}.svg" x="${x(p[1]) - (W >= 800 ? 8 : 6)}" y="${y(p[2]) - (W >= 800 ? 8 : 6)}" width="${W >= 800 ? 16 : 12}" height="${W >= 800 ? 16 : 12}"/></g>`).join('')}
+      <text x="${x(front[0][1]) - 10}" y="${y(front[0][2]) - 14}" font-size="${fs(13)}" fill="${G}" stroke="#FBFBF8" stroke-width="4" paint-order="stroke">${front[0][0]} ${front[0][2].toFixed(2)}</text>
+      <text x="${lx - 13}" y="${ly + 3}" font-size="${fs(13)}" fill="${G}" text-anchor="end" stroke="#FBFBF8" stroke-width="4" paint-order="stroke">${last[0]} ${last[2].toFixed(2)}</text>
+      <text x="${x(front[0][1]) - 10}" y="${y(front[0][2]) + 24}" font-size="${fs(11)}" fill="${F}" stroke="#FBFBF8" stroke-width="3.5" paint-order="stroke">${fmt(front[0][1])}</text>
+      <text x="${lx - 13}" y="${ly + 33}" font-size="${fs(11)}" fill="${F}" text-anchor="end" stroke="#FBFBF8" stroke-width="3.5" paint-order="stroke">${fmt(last[1])}</text>
+      <text x="${lx - 13}" y="${ly + 18}" font-size="${fs(12)}" fill="${F}" text-anchor="end" stroke="#FBFBF8" stroke-width="4" paint-order="stroke">above ${beaten} of 95 specialists</text>
+      <g id="tf-tip" style="display:none"><rect rx="3" fill="#111311"/><text font-size="${fs(11.5)}" fill="#fff"></text></g>
     </svg>`;
   }
 
   fig.innerHTML = `
     <figcaption class="tf-title">General-purpose LLMs are catching up to specialized models</figcaption>
     <p class="tf-sub">Zero-shot protein activity prediction given raw sequence</p>
-    <div id="tf-plot">${draw('activity')}</div>
+    <div id="tf-plot"></div>
     <p class="tf-note">Model correlations with protein activity, on a subset of <a href="https://www.proteingymllm.com/benchmark">PG-LLM</a> tasks.</p>`;
-  const svg = fig.querySelector('svg'), tip = fig.querySelector('#tf-tip');
-  const tipRect = tip.querySelector('rect'), tipText = tip.querySelector('text');
+  const plot = fig.querySelector('#tf-plot');
+  let svg, tip, tipRect, tipText, lastW = 0;
+  function render() {
+    size();
+    if (W === lastW) return;
+    lastW = W;
+    plot.innerHTML = draw('activity');
+    svg = plot.querySelector('svg'); tip = svg.querySelector('#tf-tip');
+    tipRect = tip.querySelector('rect'); tipText = tip.querySelector('text');
+  }
+  render();
+  const tfResize = new ResizeObserver(render);
+  tfResize.observe(fig);
   function showTip(node) {
     const d = node.dataset, c = node.tagName === 'circle' ? node : node.querySelector('circle');
     const cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy');
@@ -110,10 +128,10 @@
     tipText.setAttribute('x', tx + 7); tipText.setAttribute('y', ty + 13);
     svg.appendChild(tip);
   }
-  const hideTip = () => { tip.style.display = 'none'; };
-  svg.addEventListener('pointerover', e => { const n = e.target.closest('.pt'); if (n) showTip(n); });
-  svg.addEventListener('pointerleave', hideTip);
-  svg.addEventListener('pointerout', e => { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('.pt')) hideTip(); });
-  svg.addEventListener('focusin', e => { const n = e.target.closest('.pt'); if (n) showTip(n); });
-  svg.addEventListener('focusout', hideTip);
+  const hideTip = () => { if (tip) tip.style.display = 'none'; };
+  plot.addEventListener('pointerover', e => { const n = e.target.closest('.pt'); if (n) showTip(n); });
+  plot.addEventListener('pointerleave', hideTip);
+  plot.addEventListener('pointerout', e => { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('.pt')) hideTip(); });
+  plot.addEventListener('focusin', e => { const n = e.target.closest('.pt'); if (n) showTip(n); });
+  plot.addEventListener('focusout', hideTip);
 })();
