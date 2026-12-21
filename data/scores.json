@@ -1290,7 +1290,6 @@
         "id": "dna",
         "label": "DNA",
         "layout": "tabs",
-        "blurb": "One tab per DNA task, from variant calling to writing sequence that has to work in a cell.",
         "evals": [
           {
             "id": "variants",

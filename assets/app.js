@@ -229,7 +229,8 @@
   }
 
   function drawField(field, data, params) {
-    $('field-blurb').textContent = field.blurb;
+    $('field-blurb').textContent = field.blurb || '';
+    $('field-blurb').hidden = !field.blurb;
     const body = $('field-body');
     body.textContent = '';
 
